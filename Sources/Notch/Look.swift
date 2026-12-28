@@ -47,6 +47,12 @@ struct Spectrum: NSViewRepresentable {
     var color: Color
     var playing: Bool
     final class BarsView: NSView {
+        private static let heights: [[Double]] = [
+            [0.3, 0.9, 0.45, 0.75, 0.3],
+            [0.6, 0.35, 1, 0.5, 0.6],
+            [0.9, 0.5, 0.3, 0.85, 0.9],
+            [0.4, 0.75, 0.55, 0.3, 0.4],
+        ]
         var bars: [CALayer] = []
         override init(frame: NSRect) {
             super.init(frame: frame)
@@ -76,11 +82,9 @@ struct Spectrum: NSViewRepresentable {
                 }
                 guard bar.animation(forKey: "bounce") == nil else { continue }
                 let a = CAKeyframeAnimation(keyPath: "transform.scale.y")
-                a.values =
-                    [
-                        [0.3, 0.9, 0.45, 0.75, 0.3], [0.6, 0.35, 1, 0.5, 0.6], [0.9, 0.5, 0.3, 0.85, 0.9],
-                        [0.4, 0.75, 0.55, 0.3, 0.4],
-                    ][i]
+                // Real NSNumbers on purpose. Handing over a Swift [Any] literal here crashed
+                // optimized builds as soon as music started.
+                a.values = Self.heights[i].map { NSNumber(value: $0) }
                 a.duration = [0.95, 1.1, 0.85, 1.25][i]
                 a.repeatCount = .infinity
                 a.calculationMode = .cubic

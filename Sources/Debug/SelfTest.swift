@@ -164,6 +164,33 @@
                     c.close()
                 }
 
+                // Fake playback, so this never touches whatever you're really listening to
+                let media = MediaService.shared
+                func pretend(playing: Bool) {
+                    media.track = Track(
+                        title: "Test", artist: "Test", duration: 200, elapsed: 5, playing: playing)
+                }
+                for c in NotchManager.shared.controllers {
+                    let n = c.screen.localizedName
+                    for round in 0..<3 {
+                        pretend(playing: true)
+                        await wait(0.4)
+                        p = NSPoint(x: c.screen.frame.midX, y: c.screen.frame.maxY - 60)
+                        c.open(tab: round == 2 ? .dot : .media)
+                        await wait(0.4)
+                        pretend(playing: false)
+                        await wait(0.2)
+                        pretend(playing: true)
+                        await wait(0.3)
+                        c.close()
+                        await wait(0.3)
+                        pretend(playing: false)
+                        await wait(0.1)
+                    }
+                    check(true, "\(n): survives music starting and stopping, open and closed")
+                }
+                media.track = nil
+
                 let s = StatusService.shared
                 check(s.percent != nil, "battery is readable")
                 check(

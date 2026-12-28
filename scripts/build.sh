@@ -1,15 +1,18 @@
 #!/bin/bash
-# Builds build/Ledge.app. Usage: scripts/build.sh [debug|release]
+# Builds build/Ledge.app. Usage: scripts/build.sh [debug|check|release]
+# "check" is optimized like the real app but keeps the self-test, so it catches
+# bugs that only show up in release builds.
 # Needs only the Xcode Command Line Tools.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"; MODE="${1:-release}"; OBJ="$ROOT/build/obj-$MODE"; APP="$ROOT/build/Ledge.app"
-[ "$MODE" = debug ] && APP="$ROOT/build/debug/Ledge.app"
+if [ "$MODE" != release ]; then APP="$ROOT/build/$MODE/Ledge.app"; fi
 mkdir -p "$OBJ"
 SOURCES=(Sources/*/*.swift)
 ARCH="$(uname -m)"
 FLAGS=(-swift-version 5 -target "$ARCH-apple-macos14.0" -module-name Ledge -module-cache-path "$ROOT/build/modules" -parse-as-library)
 if [ "$MODE" = debug ]; then FLAGS+=(-Onone -D DEBUG -incremental); else FLAGS+=(-O -whole-module-optimization -num-threads 8 -file-prefix-map "$ROOT=." -enable-upcoming-feature ConciseMagicFile); fi
+if [ "$MODE" = check ]; then FLAGS+=(-D DEBUG); fi
 
 # Some Command Line Tools upgrades leave a stale module.modulemap next to
 # bridging.modulemap, which breaks every Swift build ("redefinition of module
