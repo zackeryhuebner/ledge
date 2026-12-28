@@ -57,6 +57,10 @@ No accounts and no tracking. News, GitHub and Weather are off until you turn the
 - Music and brightness use private Apple frameworks, so a macOS update could break them.
 - Reddit shut down its feeds, so subreddits just open in your browser.
 
+## Feature Requests
+
+- Use issues feature to suggest improvements to the app!
+
 ## License
 
 [GPL-3.0](LICENSE). Weather from [Open-Meteo](https://open-meteo.com/).
