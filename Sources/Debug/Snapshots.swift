@@ -1,7 +1,7 @@
 #if DEBUG
     import SwiftUI
 
-    /// `Ledge --snapshots <folder>` renders every view to a PNG with sample data.
+    /// `FreeDot --snapshots <folder>` renders every view to a PNG with sample data.
     enum Snapshots {
         private static var windows: [(String, NSWindow)] = []
 

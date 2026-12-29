@@ -1,4 +1,4 @@
-# Ledge
+# FreeDot
 
 A free notch app for your Mac. Hover over the notch and it opens up.
 
@@ -38,13 +38,13 @@ This is Dot. He lives in the notch. You can feed him, play with him, or let him 
 You need macOS 14 or newer and Apple's Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone https://github.com/zackeryhuebner/ledge.git
-cd ledge
+git clone https://github.com/zackeryhuebner/freedot.git
+cd freedot
 scripts/build.sh
 open build
 ```
 
-Drag Ledge into Applications before you open it.
+Drag FreeDot into Applications before you open it.
 
 If you rebuild it later, you might have to give it permissions again. macOS sees every build as a new app.
 
@@ -60,6 +60,10 @@ No accounts and no tracking. News, GitHub and Weather are off until you turn the
 ## Feature Requests
 
 - Use issues feature to suggest improvements to the app!
+
+## Helping out
+
+Bugs and ideas are welcome. Have a look at [CONTRIBUTING](CONTRIBUTING.md) first. If you find a security problem, please report it [privately](SECURITY.md).
 
 ## License
 

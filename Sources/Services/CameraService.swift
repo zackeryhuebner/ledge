@@ -6,7 +6,7 @@ final class CameraService: ObservableObject {
     @Published private(set) var running = false
     @Published private(set) var denied = false
     let session = AVCaptureSession()
-    private let queue = DispatchQueue(label: "ledge.camera")
+    private let queue = DispatchQueue(label: "freedot.camera")
     private var wanted = false
 
     func start() {

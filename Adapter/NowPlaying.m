@@ -75,7 +75,7 @@ static void scheduleRefresh(void) {
     });
 }
 
-__attribute__((visibility("default"))) void ledge_run(void) {
+__attribute__((visibility("default"))) void freedot_run(void) {
     @autoreleasepool {
         void *mr = dlopen("/System/Library/PrivateFrameworks/MediaRemote.framework/MediaRemote", RTLD_NOW);
         getInfo = (InfoFn)dlsym(mr, "MRMediaRemoteGetNowPlayingInfo");
@@ -88,7 +88,7 @@ __attribute__((visibility("default"))) void ledge_run(void) {
         RegisterFn reg = (RegisterFn)dlsym(mr, "MRMediaRemoteRegisterForNowPlayingNotifications");
         if (!getInfo || !getPlaying || !getClient || !reg) { emit(@{@"error": @"MediaRemote unavailable"}); return; }
 
-        queue = dispatch_queue_create("ledge.nowplaying", DISPATCH_QUEUE_SERIAL);
+        queue = dispatch_queue_create("freedot.nowplaying", DISPATCH_QUEUE_SERIAL);
         reg(queue);
         for (NSString *name in @[@"kMRMediaRemoteNowPlayingInfoDidChangeNotification",
                                  @"kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification",

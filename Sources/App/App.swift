@@ -52,13 +52,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func buildMenus() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = NSImage(
-            systemSymbolName: "rectangle.topthird.inset.filled", accessibilityDescription: "Ledge")
+            systemSymbolName: "rectangle.topthird.inset.filled", accessibilityDescription: "FreeDot")
         let menu = NSMenu()
         menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",").target =
             self
         menu.addItem(.separator())
         menu.addItem(
-            withTitle: "Quit Ledge", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+            withTitle: "Quit FreeDot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
         statusItem = item
 

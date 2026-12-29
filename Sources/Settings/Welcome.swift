@@ -6,7 +6,7 @@ enum WelcomeWindow {
         let w = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 520, height: 700), styleMask: [.titled, .closable],
             backing: .buffered, defer: false)
-        w.title = "Welcome to Ledge"
+        w.title = "Welcome to FreeDot"
         w.isReleasedWhenClosed = false
         w.contentView = NSHostingView(
             rootView: WelcomeView { [weak w] in
@@ -26,7 +26,7 @@ struct WelcomeView: View {
         VStack(spacing: 0) {
             VStack(spacing: 6) {
                 DotImage().frame(width: 104, height: 104)
-                Text("Welcome to Ledge").font(.title.bold())
+                Text("Welcome to FreeDot").font(.title.bold())
                 Text(
                     "Hover over the notch to open it. Everything below is off until you turn it on, and you can change it later in Settings."
                 )
@@ -43,7 +43,7 @@ struct WelcomeView: View {
     }
 }
 
-/// Dot, the little computer that lives in Ledge.
+/// Dot, the little computer that lives in FreeDot.
 struct DotImage: View {
     static let image = Bundle.main.url(forResource: "Dot", withExtension: "png").flatMap(
         NSImage.init(contentsOf:))
@@ -85,12 +85,12 @@ struct PrivacyFacts: View {
     var body: some View {
         Section("Good to know") {
             Text(
-                "Ledge has no accounts, analytics or ads. Calendar, reminders, camera and Accessibility are used only after you allow each one in macOS."
+                "FreeDot has no accounts, analytics or ads. Calendar, reminders, camera and Accessibility are used only after you allow each one in macOS."
             )
             Text(
                 "Your GitHub token is in the keychain. Notes are a text file on this Mac. Shelf items are remembered by their location; the files themselves are not copied."
             )
-            Button("Show Ledge's files in Finder") {
+            Button("Show FreeDot's files in Finder") {
                 try? makePrivateFolder(appFolder)
                 NSWorkspace.shared.open(appFolder)
             }

@@ -155,7 +155,7 @@ final class Prefs: ObservableObject {
 enum Keychain {
     private static let base: [String: Any] = [
         kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "app.ledge.notch",
+        kSecAttrService as String: "app.freedot.notch",
         kSecAttrAccount as String: "github-token",
     ]
     static func read() -> String? {
@@ -185,7 +185,7 @@ let isTestRun: Bool = {
 }()
 
 /// Separate per run, so test runs can overlap.
-let testStore = "app.ledge.test-\(ProcessInfo.processInfo.processIdentifier)"
+let testStore = "app.freedot.test-\(ProcessInfo.processInfo.processIdentifier)"
 
 /// Removes everything a test run wrote.
 func cleanUpTestRun() {
@@ -199,7 +199,7 @@ let appFolder: URL =
     (isTestRun
     ? FileManager.default.temporaryDirectory
     : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0])
-    .appendingPathComponent(isTestRun ? testStore : "Ledge", isDirectory: true)
+    .appendingPathComponent(isTestRun ? testStore : "FreeDot", isDirectory: true)
 
 /// Only your account can look inside, whatever the default permissions are.
 func makePrivateFolder(_ url: URL) throws {

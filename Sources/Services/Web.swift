@@ -21,7 +21,7 @@ enum Web {
     static let session: URLSession = {
         let c = URLSessionConfiguration.ephemeral
         c.timeoutIntervalForRequest = 15
-        c.httpAdditionalHeaders = ["User-Agent": "Ledge/0.7.1"]
+        c.httpAdditionalHeaders = ["User-Agent": "FreeDot/0.8.0"]
         return URLSession(configuration: c, delegate: RedirectGuard(), delegateQueue: nil)
     }()
     static let sizeLimit = 10_000_000

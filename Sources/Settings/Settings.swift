@@ -27,7 +27,7 @@ enum SettingsWindow {
             let w = NSWindow(
                 contentRect: NSRect(x: 0, y: 0, width: 660, height: 480),
                 styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
-            w.title = "Ledge Settings"
+            w.title = "FreeDot Settings"
             w.isReleasedWhenClosed = false
             w.contentView = NSHostingView(rootView: SettingsView())
             w.center()
@@ -202,7 +202,7 @@ struct LivePage: View {
                             .foregroundStyle(.green)
                     } else {
                         Text(
-                            "Accessibility access lets Ledge hide the macOS popups and show brightness. It only listens to volume and brightness keys, never typing."
+                            "Accessibility access lets FreeDot hide the macOS popups and show brightness. It only listens to volume and brightness keys, never typing."
                         ).font(.caption).foregroundStyle(.secondary)
                         Button("Allow Accessibility access…") { hud.requestAccess() }
                     }
@@ -263,7 +263,7 @@ struct GitHubPage: View {
                         "Create one on GitHub",
                         destination: URL(
                             string:
-                                "https://github.com/settings/tokens/new?description=Ledge&scopes=repo,notifications"
+                                "https://github.com/settings/tokens/new?description=FreeDot&scopes=repo,notifications"
                         )!)
                 }
                 Text(

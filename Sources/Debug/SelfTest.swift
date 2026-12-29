@@ -1,7 +1,7 @@
 #if DEBUG
     import AppKit
 
-    /// `Ledge --self-test` drives the real windows on the real screens with a simulated pointer.
+    /// `FreeDot --self-test` drives the real windows on the real screens with a simulated pointer.
     enum SelfTest {
         private static var failed = 0
         private static func check(_ ok: Bool, _ name: String) {
@@ -114,7 +114,7 @@
                 t.stop()
 
                 let copy = FileManager.default.temporaryDirectory.appendingPathComponent(
-                    "ledge-self-test.txt")
+                    "freedot-self-test.txt")
                 try? "x".write(to: copy, atomically: true, encoding: .utf8)
                 let shelf = ShelfService.shared
                 shelf.add(copy)
